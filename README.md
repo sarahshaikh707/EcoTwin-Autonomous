@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 
 # EcoTwin Autonomous
 
@@ -23,3 +24,7 @@ Python | SimPy | Flask | Machine Learning | HTML | CSS | JavaScript | Plotly
 ## Project Status
 
 Under Development.
+=======
+# EcoTwin-Autonomous
+A Hybrid Digital Twin Framework for Predictive, Energy-Aware and Self-Adaptive Data Center Resource Optimization
+>>>>>>> origin/main
