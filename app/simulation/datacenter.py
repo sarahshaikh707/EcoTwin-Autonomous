@@ -23,9 +23,29 @@ class DataCenter:
             for i in range(config.server_count)
         ]
 
+        self.tasks = list(generate_workloads(config))
+
         self.task_records = []
 
+        for task in self.tasks:
+            self.task_records.append({
+                "task_id": task.task_id,
+                "arrival": task.arrival_time,
+                "server_id": None,
+                "start": None,
+                "completion": None,
+                "waiting_time": None,
+                "turnaround_time": None,
+                "status": "pending"
+            })
+
+        self.record_by_id = {
+            record["task_id"]: record
+            for record in self.task_records
+        }
+
     def select_server(self, task):
+        # Baseline First Fit scheduling.
         for server in self.servers:
             if server.can_allocate(task):
                 return server
@@ -33,57 +53,67 @@ class DataCenter:
         return None
 
     def process_task(self, task):
+        record = self.record_by_id[task.task_id]
+
         arrival = self.env.now
+        record["arrival"] = arrival
+        record["status"] = "waiting"
 
-        server = self.select_server(task)
+        while True:
 
-        while server is None:
+            server = self.select_server(task)
+
+            if server is not None:
+                break
+
+            # Wait until a running task releases resources.
             events = [
-                s.capacity_changed
-                for s in self.servers
-                if s.active_tasks > 0
+                server.capacity_changed
+                for server in self.servers
+                if server.active_tasks > 0
             ]
 
+            # No active task can release capacity.
+            # The task cannot be accommodated.
             if not events:
-                self.task_records.append({
-                    "task_id": task.task_id,
-                    "status": "rejected",
-                    "arrival": arrival
-                })
+                record["status"] = "rejected"
                 return
 
             yield self.env.any_of(events)
-            server = self.select_server(task)
 
         start = self.env.now
+
+        record["server_id"] = server.server_id
+        record["start"] = start
+        record["waiting_time"] = start - arrival
+        record["status"] = "running"
 
         yield self.env.process(server.run_task(task))
 
         completion = self.env.now
 
-        self.task_records.append({
-            "task_id": task.task_id,
-            "server_id": server.server_id,
-            "arrival": arrival,
-            "start": start,
-            "completion": completion,
-            "waiting_time": start - arrival,
-            "turnaround_time": completion - arrival,
-            "status": "completed"
-        })
+        record["completion"] = completion
+        record["turnaround_time"] = completion - arrival
+        record["status"] = "completed"
 
     def generate_and_schedule(self):
-        for task in generate_workloads(self.config):
+
+        for task in self.tasks:
+
             delay = task.arrival_time - self.env.now
+
             yield self.env.timeout(delay)
 
             self.env.process(self.process_task(task))
 
     def run(self):
+
         self.env.process(self.generate_and_schedule())
 
+        # Simulation uses the interval [0, simulation_time).
         self.env.run(until=self.config.simulation_time)
 
+        # Integrate energy and utilization up to the horizon.
         for server in self.servers:
             server.finalize_energy()
 
