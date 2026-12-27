@@ -1,0 +1,143 @@
+{
+    "training_seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+    ],
+    "testing_seeds": [
+        47,
+        48,
+        49,
+        50,
+        51
+    ],
+    "workload_patterns": [
+        "light",
+        "moderate",
+        "bursty"
+    ],
+    "history_steps": 5,
+    "forecast_horizon_steps": 5,
+    "training_sample_count": 2565,
+    "training_runs": [
+        {
+            "workload_pattern": "light",
+            "random_seed": 42,
+            "telemetry_snapshots": 180,
+            "training_samples": 171
+        },
+        {
+            "workload_pattern": "light",
+            "random_seed": 43,
+            "telemetry_snapshots": 180,
+            "training_samples": 171
+        },
+        {
+            "workload_pattern": "light",
+            "random_seed": 44,
+            "telemetry_snapshots": 180,
+            "training_samples": 171
+        },
+        {
+            "workload_pattern": "light",
+            "random_seed": 45,
+            "telemetry_snapshots": 180,
+            "training_samples": 171
+        },
+        {
+            "workload_pattern": "light",
+            "random_seed": 46,
+            "telemetry_snapshots": 180,
+            "training_samples": 171
+        },
+        {
+            "workload_pattern": "moderate",
+            "random_seed": 42,
+            "telemetry_snapshots": 180,
+            "training_samples": 171
+        },
+        {
+            "workload_pattern": "moderate",
+            "random_seed": 43,
+            "telemetry_snapshots": 180,
+            "training_samples": 171
+        },
+        {
+            "workload_pattern": "moderate",
+            "random_seed": 44,
+            "telemetry_snapshots": 180,
+            "training_samples": 171
+        },
+        {
+            "workload_pattern": "moderate",
+            "random_seed": 45,
+            "telemetry_snapshots": 180,
+            "training_samples": 171
+        },
+        {
+            "workload_pattern": "moderate",
+            "random_seed": 46,
+            "telemetry_snapshots": 180,
+            "training_samples": 171
+        },
+        {
+            "workload_pattern": "bursty",
+            "random_seed": 42,
+            "telemetry_snapshots": 180,
+            "training_samples": 171
+        },
+        {
+            "workload_pattern": "bursty",
+            "random_seed": 43,
+            "telemetry_snapshots": 180,
+            "training_samples": 171
+        },
+        {
+            "workload_pattern": "bursty",
+            "random_seed": 44,
+            "telemetry_snapshots": 180,
+            "training_samples": 171
+        },
+        {
+            "workload_pattern": "bursty",
+            "random_seed": 45,
+            "telemetry_snapshots": 180,
+            "training_samples": 171
+        },
+        {
+            "workload_pattern": "bursty",
+            "random_seed": 46,
+            "telemetry_snapshots": 180,
+            "training_samples": 171
+        }
+    ],
+    "forecast_models": [
+        "naive",
+        "linear_regression",
+        "random_forest"
+    ],
+    "scheduling_model": "random_forest",
+    "schedulers": [
+        "first_fit",
+        "best_fit",
+        "eesa",
+        "predictive"
+    ],
+    "forecast_evaluation_runs": 45,
+    "scheduling_evaluation_runs": 60,
+    "energy_note": "Energy values are simulation estimates from the project's simplified energy model, not physical measurements.",
+    "files": {
+        "forecast_csv": "reports/predictive_experiments/forecast_results.csv",
+        "scheduling_csv": "reports/predictive_experiments/predictive_scheduling_results.csv",
+        "forecast_aggregate_csv": "reports/predictive_experiments/forecast_aggregate_results.csv",
+        "scheduling_aggregate_csv": "reports/predictive_experiments/predictive_scheduling_aggregate.csv",
+        "graph_files": [
+            "reports/predictive_experiments/forecast_mae_comparison.html",
+            "reports/predictive_experiments/sla_compliance_percent_mean_comparison.html",
+            "reports/predictive_experiments/average_waiting_time_seconds_mean_comparison.html",
+            "reports/predictive_experiments/estimated_energy_kwh_mean_comparison.html"
+        ]
+    }
+}

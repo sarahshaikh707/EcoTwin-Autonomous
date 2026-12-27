@@ -1,14 +1,20 @@
-
 import simpy
 
 from app.simulation.server import Server
 from app.simulation.workload import generate_workloads
 from app.simulation.schedulers import FirstFitScheduler
+from app.monitoring.telemetry import TelemetryCollector
 
 
 class DataCenter:
 
-    def __init__(self, config, scheduler=None, tasks=None):
+    def __init__(
+        self,
+        config,
+        scheduler=None,
+        tasks=None,
+        telemetry_interval=1.0
+    ):
 
         self.config = config
         self.env = simpy.Environment()
@@ -16,7 +22,6 @@ class DataCenter:
         if config.sla_multiplier <= 0:
             raise ValueError("SLA multiplier must be positive")
 
-        # First Fit remains the default scheduler.
         self.scheduler = scheduler or FirstFitScheduler()
 
         self.servers = [
@@ -30,6 +35,12 @@ class DataCenter:
             )
             for i in range(config.server_count)
         ]
+
+        self.telemetry = TelemetryCollector(
+            env=self.env,
+            servers=self.servers,
+            sampling_interval=telemetry_interval
+        )
 
         self.tasks = (
             list(tasks)
@@ -62,6 +73,9 @@ class DataCenter:
         }
 
     def select_server(self, task):
+
+        if hasattr(self.scheduler, "attach_telemetry"):
+            self.scheduler.attach_telemetry(self.telemetry)
 
         return self.scheduler.select_server(
             self.servers,
@@ -122,6 +136,9 @@ class DataCenter:
             self.env.process(self.process_task(task))
 
     def run(self):
+
+        # Start online telemetry collection.
+        self.env.process(self.telemetry.run())
 
         self.env.process(self.generate_and_schedule())
 
