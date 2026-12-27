@@ -3,17 +3,21 @@ import simpy
 
 from app.simulation.server import Server
 from app.simulation.workload import generate_workloads
+from app.simulation.schedulers import FirstFitScheduler
 
 
 class DataCenter:
 
-    def __init__(self, config):
+    def __init__(self, config, scheduler=None):
 
         self.config = config
         self.env = simpy.Environment()
 
         if config.sla_multiplier <= 0:
             raise ValueError("SLA multiplier must be positive")
+
+        # First Fit remains the default scheduler.
+        self.scheduler = scheduler or FirstFitScheduler()
 
         self.servers = [
             Server(
@@ -55,13 +59,10 @@ class DataCenter:
 
     def select_server(self, task):
 
-        # Baseline First Fit scheduling.
-        for server in self.servers:
-
-            if server.can_allocate(task):
-                return server
-
-        return None
+        return self.scheduler.select_server(
+            self.servers,
+            task
+        )
 
     def process_task(self, task):
 
@@ -86,7 +87,6 @@ class DataCenter:
             ]
 
             if not events:
-
                 record["status"] = "rejected"
                 return
 
