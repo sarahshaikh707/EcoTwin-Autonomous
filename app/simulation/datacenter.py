@@ -8,7 +8,7 @@ from app.simulation.schedulers import FirstFitScheduler
 
 class DataCenter:
 
-    def __init__(self, config, scheduler=None):
+    def __init__(self, config, scheduler=None, tasks=None):
 
         self.config = config
         self.env = simpy.Environment()
@@ -31,7 +31,11 @@ class DataCenter:
             for i in range(config.server_count)
         ]
 
-        self.tasks = list(generate_workloads(config))
+        self.tasks = (
+            list(tasks)
+            if tasks is not None
+            else list(generate_workloads(config))
+        )
 
         self.task_records = []
 

@@ -1,14 +1,16 @@
 
 from app.simulation.datacenter import DataCenter
+
 from app.simulation.schedulers import (
     FirstFitScheduler,
     BestFitScheduler,
     EESAScheduler
 )
+
 from app.evaluation.metrics import calculate_metrics
 
 
-def run_benchmark(config, schedulers=None):
+def run_benchmark(config, schedulers=None, tasks=None):
 
     if schedulers is None:
         schedulers = {
@@ -23,7 +25,8 @@ def run_benchmark(config, schedulers=None):
 
         datacenter = DataCenter(
             config=config,
-            scheduler=scheduler
+            scheduler=scheduler,
+            tasks=tasks
         )
 
         records = datacenter.run()
