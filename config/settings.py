@@ -16,5 +16,9 @@ class SimulationConfig:
     arrival_mean: float = 3.0
     random_seed: int = 42
 
+    # A task gets 1.5 times its execution duration as its SLA allowance.
+    sla_multiplier: float = 1.5
+
 
 CONFIG = SimulationConfig()
+

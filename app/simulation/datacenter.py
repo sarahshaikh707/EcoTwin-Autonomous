@@ -8,8 +8,12 @@ from app.simulation.workload import generate_workloads
 class DataCenter:
 
     def __init__(self, config):
+
         self.config = config
         self.env = simpy.Environment()
+
+        if config.sla_multiplier <= 0:
+            raise ValueError("SLA multiplier must be positive")
 
         self.servers = [
             Server(
@@ -28,6 +32,7 @@ class DataCenter:
         self.task_records = []
 
         for task in self.tasks:
+
             self.task_records.append({
                 "task_id": task.task_id,
                 "arrival": task.arrival_time,
@@ -36,6 +41,10 @@ class DataCenter:
                 "completion": None,
                 "waiting_time": None,
                 "turnaround_time": None,
+                "sla_deadline": (
+                    task.arrival_time
+                    + task.duration * config.sla_multiplier
+                ),
                 "status": "pending"
             })
 
@@ -45,17 +54,21 @@ class DataCenter:
         }
 
     def select_server(self, task):
+
         # Baseline First Fit scheduling.
         for server in self.servers:
+
             if server.can_allocate(task):
                 return server
 
         return None
 
     def process_task(self, task):
+
         record = self.record_by_id[task.task_id]
 
         arrival = self.env.now
+
         record["arrival"] = arrival
         record["status"] = "waiting"
 
@@ -66,16 +79,14 @@ class DataCenter:
             if server is not None:
                 break
 
-            # Wait until a running task releases resources.
             events = [
                 server.capacity_changed
                 for server in self.servers
                 if server.active_tasks > 0
             ]
 
-            # No active task can release capacity.
-            # The task cannot be accommodated.
             if not events:
+
                 record["status"] = "rejected"
                 return
 
@@ -110,10 +121,9 @@ class DataCenter:
 
         self.env.process(self.generate_and_schedule())
 
-        # Simulation uses the interval [0, simulation_time).
+        # Half-open simulation interval: [0, simulation_time).
         self.env.run(until=self.config.simulation_time)
 
-        # Integrate energy and utilization up to the horizon.
         for server in self.servers:
             server.finalize_energy()
 
