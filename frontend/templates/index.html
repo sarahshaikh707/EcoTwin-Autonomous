@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d14">
+
+    <meta name="description"
+          content="EcoTwin Autonomous — An intelligent virtual data center digital twin for predictive, energy-aware infrastructure optimization.">
+
+    <title>EcoTwin Autonomous | Intelligent Infrastructure</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+        }
+    }
+    </script>
+</head>
+
+<body>
+
+    <div class="page-noise"></div>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+
+        <a href="#" class="brand">
+            <div class="brand-symbol">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <div class="brand-name">
+                EcoTwin<span>Autonomous</span>
+            </div>
+        </a>
+
+        <div class="nav-links">
+            <a href="#platform">Platform</a>
+            <a href="#architecture">Architecture</a>
+            <a href="#live-lab">Live Simulation</a>
+            <a href="#vision">Research Vision</a>
+            <a href="#platform" class="nav-cta">
+                Explore Platform <span>↗</span>
+            </a>
+        </div>
+
+        <button class="mobile-menu"
+                id="mobileMenu"
+                aria-label="Toggle navigation"
+                aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+    </nav>
+
+
+    <!-- HERO SECTION -->
+    <main>
+
+        <section class="hero">
+
+            <!-- Three.js renders inside this container -->
+            <div id="scene-container"></div>
+
+            <div class="scene-vignette"></div>
+
+            <div class="hero-content">
+
+                <div class="eyebrow">
+                    <span class="status-dot"></span>
+                    INTELLIGENT INFRASTRUCTURE SYSTEMS
+                </div>
+
+                <h1>
+                    The future of
+                    <span class="gradient-text">data centers.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Simulate. Predict. Optimize.
+
+                    An intelligent digital twin that explores
+                    energy-aware resource allocation and
+                    autonomous infrastructure management.
+                </p>
+
+                <div class="hero-actions">
+
+                    <a href="#platform" class="button-primary">
+                        Explore the ecosystem <span>↗</span>
+                    </a>
+
+                    <a href="#architecture" class="button-secondary">
+                        Discover architecture <span>→</span>
+                    </a>
+
+                </div>
+
+                <div class="hero-footnote mono">
+                    <span class="footnote-line"></span>
+                    BUILT FOR THE NEXT GENERATION OF COMPUTING
+                </div>
+
+            </div>
+
+
+            <!-- SCENE ANNOTATIONS -->
+            <div class="scene-label scene-label-top">
+                <span class="label-cross">+</span>
+                VIRTUAL INFRASTRUCTURE
+            </div>
+
+            <div class="scene-label scene-label-bottom">
+                <div class="scene-coordinate">
+                    <span class="mono">SYSTEM ENVIRONMENT</span>
+                    <span class="scene-separator">/</span>
+                    <span class="mono">DIGITAL TWIN</span>
+                </div>
+            </div>
+
+            <div class="scroll-indicator">
+                <span class="scroll-line"></span>
+                SCROLL TO EXPLORE
+            </div>
+
+        </section>
+
+
+        <!-- PLATFORM CAPABILITIES -->
+        <section class="platform-section" id="platform">
+
+            <div class="section-wrap">
+
+                <div class="section-kicker">
+                    01 / THE PLATFORM
+                </div>
+
+                <div class="platform-heading">
+
+                    <h2>
+                        Intelligence beyond
+                        <span>infrastructure.</span>
+                    </h2>
+
+                    <p>
+                        A unified simulation environment combining
+                        virtual infrastructure, predictive intelligence
+                        and resource optimization.
+                    </p>
+
+                </div>
+
+
+                <div class="capability-grid">
+
+                    <article class="capability-card">
+
+                        <div class="card-index">01 — SIMULATION</div>
+
+                        <div class="capability-icon">◈</div>
+
+                        <h3>Digital Twin Simulation</h3>
+
+                        <p>
+                            Model a virtual data center with
+                            configurable servers, workloads,
+                            resource constraints and telemetry.
+                        </p>
+
+                        <div class="card-tag">SIMULATION ENGINE</div>
+
+                    </article>
+
+
+                    <article class="capability-card">
+
+                        <div class="card-index">02 — INTELLIGENCE</div>
+
+                        <div class="capability-icon">⌁</div>
+
+                        <h3>Predictive Intelligence</h3>
+
+                        <p>
+                            Analyze historical workload behavior
+                            and forecast future resource demand
+                            using machine learning.
+                        </p>
+
+                        <div class="card-tag">MACHINE LEARNING</div>
+
+                    </article>
+
+
+                    <article class="capability-card">
+
+                        <div class="card-index">03 — OPTIMIZATION</div>
+
+                        <div class="capability-icon">⟡</div>
+
+                        <h3>Autonomous Scheduling</h3>
+
+                        <p>
+                            Explore intelligent task placement
+                            strategies balancing utilization,
+                            performance and energy consumption.
+                        </p>
+
+                        <div class="card-tag">RESOURCE MANAGEMENT</div>
+
+                    </article>
+
+
+                    <article class="capability-card">
+
+                        <div class="card-index">04 — ANALYTICS</div>
+
+                        <div class="capability-icon">⌗</div>
+
+                        <h3>Research Analytics</h3>
+
+                        <p>
+                            Evaluate scheduling strategies,
+                            SLA performance, energy metrics
+                            and predictive accuracy.
+                        </p>
+
+                        <div class="card-tag">EXPERIMENTAL EVALUATION</div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ARCHITECTURE -->
+        <section class="architecture-section" id="architecture">
+
+            <div class="section-wrap">
+
+                <div class="section-kicker">
+                    02 / SYSTEM ARCHITECTURE
+                </div>
+
+                <div class="architecture-heading">
+
+                    <h2>
+                        From simulation to
+                        <span>intelligence.</span>
+                    </h2>
+
+                    <p>
+                        A modular pipeline designed to transform
+                        workload behavior into actionable
+                        infrastructure optimization.
+                    </p>
+
+                </div>
+
+
+                <div class="architecture-flow">
+
+                    <div class="architecture-node">
+
+                        <div class="node-number">01</div>
+
+                        <div class="node-symbol">▦</div>
+
+                        <strong>Workload Engine</strong>
+
+                        <small>Task generation</small>
+
+                    </div>
+
+
+                    <div class="flow-connector">
+                        <span></span>
+                    </div>
+
+
+                    <div class="architecture-node">
+
+                        <div class="node-number">02</div>
+
+                        <div class="node-symbol">◈</div>
+
+                        <strong>Digital Twin</strong>
+
+                        <small>Virtual simulation</small>
+
+                    </div>
+
+
+                    <div class="flow-connector">
+                        <span></span>
+                    </div>
+
+
+                    <div class="architecture-node">
+
+                        <div class="node-number">03</div>
+
+                        <div class="node-symbol">⌁</div>
+
+                        <strong>AI Intelligence</strong>
+
+                        <small>Forecasting models</small>
+
+                    </div>
+
+
+                    <div class="flow-connector">
+                        <span></span>
+                    </div>
+
+
+                    <div class="architecture-node">
+
+                        <div class="node-number">04</div>
+
+                        <div class="node-symbol">⟡</div>
+
+                        <strong>Optimization</strong>
+
+                        <small>Scheduling decisions</small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="architecture-note mono">
+                    <span class="status-dot"></span>
+                    MODULAR · DATA-DRIVEN · EXPERIMENTAL
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RESEARCH VISION -->
+        <section class="vision-section" id="vision">
+
+            <div class="section-wrap">
+
+                <div class="vision-content">
+
+                    <div class="section-kicker">
+                        03 / THE BIGGER PICTURE
+                    </div>
+
+                    <h2>
+                        Building smarter
+                        <span>computing ecosystems.</span>
+                    </h2>
+
+                    <p>
+                        As computing infrastructure grows,
+                        efficiency becomes more than a performance
+                        metric. It becomes a design principle.
+
+                        EcoTwin Autonomous explores how simulation,
+                        predictive modeling and intelligent scheduling
+                        can contribute to more efficient digital
+                        infrastructure.
+                    </p>
+
+                    <div class="vision-bottom">
+
+                        <span class="mono">
+                            RESEARCH · ENGINEERING · INNOVATION
+                        </span>
+
+                        <a href="#platform">
+                            Explore the platform ↗
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+        <!-- INTERACTIVE RACK SIMULATION CENTER -->
+<section class="rack-simulation-section" id="rack-center">
+    <div class="section-wrap">
+
+        <div class="section-kicker">04 / INTERACTIVE SERVER FLEET</div>
+
+        <div class="rack-heading">
+            <div>
+                <h2>Explore the <span>server infrastructure.</span></h2>
+                <p>
+                    Inspect individual virtual servers, monitor resource
+                    utilization and understand how workloads move through
+                    the simulation.
+                </p>
+            </div>
+
+            <div class="rack-live-indicator">
+                <span class="rack-live-dot"></span>
+                <span id="rackSimulationStatus">WAITING FOR SIMULATION</span>
+            </div>
+        </div>
+
+        <!-- ACTUAL SIMULATION COUNTERS -->
+        <div class="rack-flow-panel">
+            <div class="rack-panel-top">
+                <div>
+                    <span class="rack-panel-kicker">WORKLOAD PIPELINE</span>
+                    <h3>Task lifecycle</h3>
+                </div>
+                <span class="rack-panel-caption">LIVE SIMULATION DATA</span>
+            </div>
+
+            <div class="rack-flow" id="rackTaskFlow">
+                <div class="rack-flow-stage">
+                    <span class="rack-flow-number">—</span>
+                    <span class="rack-flow-label">Arrived</span>
+                </div>
+                <div class="rack-flow-stage">
+                    <span class="rack-flow-number">—</span>
+                    <span class="rack-flow-label">Scheduled</span>
+                </div>
+                <div class="rack-flow-stage">
+                    <span class="rack-flow-number">—</span>
+                    <span class="rack-flow-label">Allocated</span>
+                </div>
+                <div class="rack-flow-stage">
+                    <span class="rack-flow-number">—</span>
+                    <span class="rack-flow-label">Executing</span>
+                </div>
+                <div class="rack-flow-stage">
+                    <span class="rack-flow-number">—</span>
+                    <span class="rack-flow-label">Completed</span>
+                </div>
+            </div>
+
+            <p class="rack-flow-note" id="rackFlowNote">
+                Start a simulation to observe actual task movement.
+            </p>
+        </div>
+
+        <!-- SERVER RACK GRID -->
+        <div class="rack-fleet-heading">
+            <div>
+                <span class="rack-panel-kicker">VIRTUAL DATA CENTER</span>
+                <h3>Interactive server fleet</h3>
+            </div>
+            <span class="rack-panel-caption" id="rackFleetCount">
+                0 / 10 SERVERS ACTIVE
+            </span>
+        </div>
+
+        <div class="rack-grid" id="rackGrid">
+            <div class="rack-empty-state">
+                Server information will appear when the simulation starts.
+            </div>
+        </div>
+
+        <!-- SELECTED SERVER DETAILS -->
+        <div class="rack-detail-panel" id="rackDetailPanel">
+            <div class="rack-detail-empty">
+                <span class="rack-panel-kicker">SERVER INSPECTOR</span>
+                <h3>Select a server rack</h3>
+                <p>
+                    Choose any rack above to inspect its resource usage,
+                    workload records and energy consumption.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+        <!-- LIVE SIMULATION LAB -->
+        <section class="lab-section" id="live-lab">
+            <div class="section-wrap">
+                <div class="section-kicker">04 / LIVE DIGITAL TWIN</div>
+
+                <div class="lab-heading">
+                    <div>
+                        <h2>Operate the <span>virtual infrastructure.</span></h2>
+                        <p>
+                            Run a discrete-event data-center simulation and
+                            observe actual resource utilization, workload
+                            execution and energy consumption.
+                        </p>
+                    </div>
+                    <div class="lab-status">
+                        <span class="lab-status-dot" id="labStatusDot"></span>
+                        <span id="labStatusText">IDLE</span>
+                    </div>
+                </div>
+
+                <div class="lab-control-panel">
+                    <div class="lab-control-group">
+                        <label for="labScheduler">SCHEDULING STRATEGY</label>
+                        <select id="labScheduler">
+                            <option value="first_fit">First Fit</option>
+                            <option value="best_fit">Best Fit</option>
+                            <option value="eesa">EESA</option>
+                        </select>
+                    </div>
+
+                    <div class="lab-actions">
+                        <button class="lab-button lab-primary" id="labStart">Start</button>
+                        <button class="lab-button" id="labPause" disabled>Pause</button>
+                        <button class="lab-button" id="labResume" disabled>Resume</button>
+                        <button class="lab-button lab-reset" id="labReset">Reset</button>
+                    </div>
+
+                    <div class="lab-clock">
+                        <span>SIMULATION TIME</span>
+                        <strong id="labClock">0.0 / 180.0 s</strong>
+                        <div class="lab-progress">
+                            <div id="labProgressBar"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lab-metrics-grid">
+                    <article class="lab-metric">
+                        <span>AVERAGE CPU</span>
+                        <strong id="metricCpu">0.00%</strong>
+                        <small>Latest telemetry sample</small>
+                    </article>
+                    <article class="lab-metric">
+                        <span>AVERAGE RAM</span>
+                        <strong id="metricRam">0.00%</strong>
+                        <small>Latest telemetry sample</small>
+                    </article>
+                    <article class="lab-metric">
+                        <span>COMPLETED TASKS</span>
+                        <strong id="metricCompleted">0 / 30</strong>
+                        <small>Successfully executed</small>
+                    </article>
+                    <article class="lab-metric">
+                        <span>ACTIVE TASKS</span>
+                        <strong id="metricActive">0</strong>
+                        <small>Currently executing</small>
+                    </article>
+                    <article class="lab-metric">
+                        <span>ENERGY CONSUMED</span>
+                        <strong id="metricEnergy">0.000000 kWh</strong>
+                        <small>Accumulated server energy</small>
+                    </article>
+                    <article class="lab-metric">
+                        <span>SLA COMPLIANCE</span>
+                        <strong id="metricSla">0.00%</strong>
+                        <small id="metricSlaDetail">0 met · 0 violated</small>
+                    </article>
+                </div>
+
+                <div class="lab-panel-grid">
+                    <article class="lab-panel lab-chart-panel">
+                        <div class="lab-panel-heading">
+                            <div>
+                                <span class="lab-panel-kicker">LIVE TELEMETRY</span>
+                                <h3>Resource utilization</h3>
+                            </div>
+                            <span class="lab-chart-legend">
+                                <i class="cpu-key"></i> CPU
+                                <i class="ram-key"></i> RAM
+                            </span>
+                        </div>
+                        <canvas id="labTelemetryChart" height="220"
+                                aria-label="CPU and RAM telemetry chart"></canvas>
+                        <p class="lab-chart-note">
+                            Values are derived from recorded simulation snapshots.
+                        </p>
+                    </article>
+
+                    <article class="lab-panel lab-task-summary">
+                        <span class="lab-panel-kicker">WORKLOAD LIFECYCLE</span>
+                        <h3>Task distribution</h3>
+                        <div class="lab-task-counts">
+                            <div><span>Pending</span><strong id="taskPending">0</strong></div>
+                            <div><span>Waiting</span><strong id="taskWaiting">0</strong></div>
+                            <div><span>Running</span><strong id="taskRunning">0</strong></div>
+                            <div><span>Rejected</span><strong id="taskRejected">0</strong></div>
+                        </div>
+                        <div class="lab-task-total">
+                            <span>Total generated tasks</span>
+                            <strong id="taskTotal">0</strong>
+                        </div>
+                    </article>
+                </div>
+
+                <article class="lab-panel lab-table-panel">
+                    <div class="lab-panel-heading">
+                        <div>
+                            <span class="lab-panel-kicker">INFRASTRUCTURE MONITOR</span>
+                            <h3>Virtual server fleet</h3>
+                        </div>
+                        <span class="lab-table-caption" id="serverCountLabel">0 SERVERS</span>
+                    </div>
+                    <div class="lab-table-scroll">
+                        <table class="lab-table">
+                            <thead>
+                                <tr>
+                                    <th>Server</th>
+                                    <th>CPU</th>
+                                    <th>RAM</th>
+                                    <th>Active</th>
+                                    <th>Completed</th>
+                                    <th>Power</th>
+                                    <th>Energy (kWh)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="labServerRows">
+                                <tr><td colspan="7">Start a simulation to view server telemetry.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <article class="lab-panel lab-table-panel">
+                    <div class="lab-panel-heading">
+                        <div>
+                            <span class="lab-panel-kicker">TASK EXECUTION LOG</span>
+                            <h3>Workload records</h3>
+                        </div>
+                        <span class="lab-table-caption">SIMULATION OUTPUT</span>
+                    </div>
+                    <div class="lab-table-scroll lab-task-scroll">
+                        <table class="lab-table">
+                            <thead>
+                                <tr>
+                                    <th>Task</th>
+                                    <th>Arrival</th>
+                                    <th>Server</th>
+                                    <th>Start</th>
+                                    <th>Completion</th>
+                                    <th>Waiting (s)</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="labTaskRows">
+                                <tr><td colspan="7">Task records will appear when the simulation starts.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <p class="lab-footnote" id="labMessage" aria-live="polite">
+                    Simulation is idle. Select a scheduler and press Start.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="section-wrap"
+            style="padding-top: 28px; padding-bottom: 28px;">
+
+        <div class="mono"
+             style="font-size: 10px; color: #64748b;">
+
+            ECOTWIN AUTONOMOUS
+            <span style="margin-left: 12px;">
+                AN INTELLIGENT DIGITAL INFRASTRUCTURE EXPERIMENT
+            </span>
+
+        </div>
+
+    </footer>
+
+    <script type="module"
+        src="{{ url_for('static', filename='js/scene.js') }}">
+    </script>
+
+    <script defer
+        src="{{ url_for('static', filename='js/dashboard.js') }}">
+    </script>
+
+    <script defer
+        src="{{ url_for('static', filename='js/rack-simulation.js') }}">
+    </script>
+
+</body>
+</html>

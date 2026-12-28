@@ -35,3 +35,10 @@ desktop.ini
 
 
 reports/experiments/
+
+# Temporary editor files
+*.swp
+
+# Large generated interactive reports
+reports/predictive_experiments/*.html
+*.save
